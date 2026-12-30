@@ -1,39 +1,64 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="color-scheme" content="light dark">
+	<meta name="theme-color" content="#f3efe4" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#16181c" media="(prefers-color-scheme: dark)">
 	<title>Guess The Word</title>
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css">
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script>
-
-<link rel="stylesheet" type="text/css" href="game.css">
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' fill='%23f3efe4' stroke='%231c1b19' stroke-width='3'/%3E%3Cpath d='M9 23h14' stroke='%231c1b19' stroke-width='3'/%3E%3C/svg%3E">
+	<link rel="stylesheet" href="game.css">
 </head>
 <body>
+	<main class="sheet">
+		<header class="topbar">
+			<h1>Guess The Word</h1>
+			<a href="index.html">Change names</a>
+		</header>
 
-<h4 id="player1_name"></h4> <span id="player1_score"></span>
-<br>
-<h4 id="player2_name"></h4> <span id="player2_score"></span>
+		<dl class="scores">
+			<div class="score p1" id="player1_card">
+				<dt id="player1_name"></dt>
+				<dd id="player1_score">0</dd>
+			</div>
+			<div class="score p2" id="player2_card">
+				<dt id="player2_name"></dt>
+				<dd id="player2_score">0</dd>
+			</div>
+		</dl>
 
+		<p class="turns">
+			<span id="player_question"></span>
+			<span id="player_answer"></span>
+		</p>
 
-<div class="container">
-	<center>
-		<h2 style="color: white;">Guess The Word!</h2>
-<h3 id="player_question"></h3>
-<h3 id="player_answer"></h3>
-<div id="output" class="col-lg-6"> </div>
-		<br>
-		<br>
+		<form id="compose" autocomplete="off">
+			<label for="word">Secret word</label>
+			<p class="hint" id="word_hint">The other player looks away. 5 letters or more plays best.</p>
+			<div class="secret">
+				<input type="text" id="word" class="masked" maxlength="24" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-describedby="word_hint word_error">
+				<button type="button" class="btn quiet" id="reveal" aria-pressed="false">Show</button>
+			</div>
+			<p class="error" id="word_error" role="alert"></p>
+			<button type="submit" class="btn">Send</button>
+		</form>
 
-		<label>Send You Word: <b style="color: red">Try putting word which has 5 or more alphabet</b></label>
+		<form id="guess" autocomplete="off" hidden>
+			<div id="word_display" class="tiles" role="img"></div>
+			<label for="input_check_box">Your answer</label>
+			<input type="text" id="input_check_box" maxlength="24" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-describedby="answer_error">
+			<p class="error" id="answer_error" role="alert"></p>
+			<button type="submit" class="btn">Check</button>
+		</form>
 
-        <input type="text" id="word" class="form-control" placeholder="Word">
-		<br>
-		<button onclick="send()" class="btn btn-success" style="width: 30%;">Send</button>
-	</center>
-</div>
-
-<script src="game_page.js"></script>
+		<section id="result" hidden aria-live="polite">
+			<h2 id="verdict"></h2>
+			<div id="solution" class="tiles" role="img"></div>
+			<p id="verdict_detail"></p>
+			<button type="button" class="btn" id="next">Next turn</button>
+		</section>
+	</main>
+	<script src="game_page.js"></script>
 </body>
 </html>

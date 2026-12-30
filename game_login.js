@@ -1,12 +1,26 @@
-function addUser() {
-    player1_name = document.getElementById("player1_name_input").value;
-    player2_name = document.getElementById("player2_name_input").value;
-    
-    localStorage.setItem("player1_name" , player1_name);
+(function () {
+	var inputs = [
+		document.getElementById("player1_name_input"),
+		document.getElementById("player2_name_input")
+	];
 
-    localStorage.setItem("player2_name" , player2_name);
+	// Storage can be blocked (private mode, strict settings); the game still works without it.
+	inputs.forEach(function (input, i) {
+		try { input.value = localStorage.getItem("player" + (i + 1) + "_name") || ""; } catch (e) {}
+	});
 
-
-
-window.location = "game_page.html";
-}
+	document.getElementById("login_form").addEventListener("submit", function (event) {
+		event.preventDefault();
+		var names = inputs.map(function (input, i) {
+			return input.value.trim() || "Player " + (i + 1);
+		});
+		var query = "";
+		try {
+			localStorage.setItem("player1_name", names[0]);
+			localStorage.setItem("player2_name", names[1]);
+		} catch (e) {
+			query = "#" + names.map(encodeURIComponent).join("&");
+		}
+		window.location.href = "game_page.html" + query;
+	});
+})();

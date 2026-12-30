@@ -1,36 +1,36 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="color-scheme" content="light dark">
+	<meta name="theme-color" content="#f3efe4" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#16181c" media="(prefers-color-scheme: dark)">
 	<title>Guess The Word</title>
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css">
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script>
-
-<link rel="stylesheet" type="text/css" href="game.css">
-
-<script src="game_login.js"></script>
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' fill='%23f3efe4' stroke='%231c1b19' stroke-width='3'/%3E%3Cpath d='M9 23h14' stroke='%231c1b19' stroke-width='3'/%3E%3C/svg%3E">
+	<link rel="stylesheet" href="game.css">
 </head>
 <body>
-<center>
-<h1>GUESS THE WORD</h1>
-	<div class="col-lg-4 col-sm-8 col-xs-11 login_div1">
-		<h3 >Player 1 Login for the game</h3>
-		<label >User Name:</label>
-		<input type="text" id="player1_name_input" class="form-control" placeholder="Player 1 Name">
-		<br>
-	</div>
-	<br>
-	<div class="col-lg-4 col-sm-8 col-xs-11 login_div2">
-		<h3 >Player 2 Login for the game</h3>
-		<label >User Name:</label>
-		<input type="text" id="player2_name_input" class="form-control" placeholder="Player 2 Name">
-		<br>
-	</div>
+	<main class="sheet">
+		<header class="masthead">
+			<h1>Guess The Word</h1>
+			<p>A game for two, on one screen.</p>
+		</header>
 
-	<br>
-	<button style="width: 30%;" class="btn btn-primary" onclick="addUser()">Log in</button>
-	</center>
+		<form id="login_form" autocomplete="off">
+			<label class="field p1">
+				<span>Player 1</span>
+				<input type="text" id="player1_name_input" placeholder="Player 1 name" maxlength="20" autocapitalize="words" enterkeyhint="next">
+			</label>
+			<label class="field p2">
+				<span>Player 2</span>
+				<input type="text" id="player2_name_input" placeholder="Player 2 name" maxlength="20" autocapitalize="words" enterkeyhint="go">
+			</label>
+			<button type="submit" class="btn">Start the game</button>
+		</form>
+
+		<p class="note">Player 1 writes a word, a few letters get blanked out, and Player 2 guesses it. Then you swap.</p>
+	</main>
+	<script src="game_login.js"></script>
 </body>
 </html>
